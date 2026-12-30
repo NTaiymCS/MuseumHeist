@@ -1,49 +1,11 @@
 name: Check Museum Heist
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
+on: [push, pull_request]
 jobs:
-  check:
+  tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check JavaScript syntax
-        run: |
-          node --check puzzleBank.js
-          node --check script.js
-      - name: Check randomized puzzle set
-        run: |
-          node <<'NODE'
-          const fs = require('fs');
-          const vm = require('vm');
-          const context = {};
-          vm.createContext(context);
-          vm.runInContext(fs.readFileSync('puzzleBank.js', 'utf8'), context);
-
-          for (let round = 0; round < 5; round++) {
-            const puzzles = vm.runInContext('createPuzzleSet()', context);
-
-            if (!Array.isArray(puzzles) || puzzles.length !== 5) {
-              throw new Error('A new game should contain exactly five puzzles.');
-            }
-
-            const categories = new Set(puzzles.map(puzzle => puzzle.category));
-            if (categories.size !== 5) {
-              throw new Error('A puzzle set should include five different puzzle types.');
-            }
-
-            for (const puzzle of puzzles) {
-              if (!puzzle.id || !puzzle.title || !Array.isArray(puzzle.answers) ||
-                  puzzle.answers.length === 0 || !puzzle.digit) {
-                throw new Error('A puzzle is missing required answer or vault data.');
-              }
-            }
-          }
-          NODE
+      - run: node --test tests/*.test.js
