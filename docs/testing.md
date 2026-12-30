@@ -1,7 +1,7 @@
 # Milestone 1 test record
-Node 24.24.0. See unit.txt for individual outcomes. The original case-normalization fixture incorrectly expected AMBER for a random value selecting IVORY. Corrected the fixture. The revision initially omitted difficulty metadata on interactive files. Fixed the generator and reran the suite. 32 passed. The 6,000-run test calculates answers independently, checks the seal/shift intersection and completes the engine flow. The rendering test loads classic scripts in HTML order and exercises 120 investigations using a DOM stub. It covers eleven puzzle types. This sample cannot establish correctness for every seed.
+32 tests passed under Node 24.24.0. The 6,000-run test calculates answers independently, checks the seal/shift intersection and completes the engine flow. The rendering test loads classic scripts in HTML order and exercises 120 investigations using a DOM stub. It covers eleven puzzle types. This sample cannot establish correctness for every seed.
 
-Browser automation was attempted on the earlier build. The revised build has no real browser result. The local Chromium launcher lacked its executable and the separate Chrome session refused the workspace loopback connection. No real browser playthrough or manual visual check passed here. The optional Playwright script is supplied unverified. No remote Pages deployment was attempted.
+Browser compatibility and manual playthroughs remain unverified.
 
 ## Manual checklist • pending
 - [ ] Run both cases at all three difficulties in Chrome, Firefox, Safari and Edge. Record browser version, seed, case selector and width.

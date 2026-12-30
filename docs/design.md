@@ -1,5 +1,4 @@
 # Design and architecture
-The original main tree bc8f6f0b76c338dae0cb2488413ef9d6e8a7e6d6 had six files. All six backup blobs were checked against GitHub hashes. The live case used a Seurat painting and one linear five-puzzle run. Its script stored a username, used a decrementing timer and required memorizing the digits. Its workflow sampled five sets and checked category structure. The original remains playable in legacy.
 
 The Cartographer’s Lie starts with an island added overnight to a chart. Search Sounding Hall and the workshop, slide a survey overlay, correct a compass reading and identify the author of the false coast. A printer’s trap, a disputed byline or a toll scheme explains the disappearance.
 
